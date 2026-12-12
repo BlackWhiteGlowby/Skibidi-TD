@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Skibidi-TD</title>
+<style>
+:root{--bg:#0a0c12;--panel:#12161f;--border:#2a3142;--text:#e8ecf4;--muted:#8b95a8;--accent:#3b82f6;--danger:#ef4444;--ok:#22c55e;--gold:#f59e0b;--purple:#a855f7}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%;max-width:1100px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--border);font-size:14px}
+header .stats{display:flex;flex-wrap:wrap;gap:12px}header .stat span{color:var(--muted);margin-right:4px}header .stat b.gold{color:var(--gold)}header .stat b.lives{color:var(--danger)}
+header .title{font-weight:800;letter-spacing:.04em;color:var(--accent)}
+#stage-wrap{flex:1;position:relative;min-height:0;background:#07090f}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#hud{position:absolute;inset:0;pointer-events:none}
+#hud .banner{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);border:1px solid var(--border);padding:8px 14px;border-radius:8px;font-size:13px;text-align:center;max-width:90%}
+#menu,#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(7,9,15,.92);pointer-events:auto;padding:20px;text-align:center}
+#menu h1,#end h1{font-size:28px;color:var(--accent)}#menu p,#end p{color:var(--muted);max-width:420px;font-size:14px;line-height:1.45}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+button{background:var(--accent);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#243044}button.danger{background:var(--danger)}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(1.1)}
+footer{background:var(--panel);border-top:1px solid var(--border);padding:8px 10px 10px}
+#shop{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tower-btn{flex:0 0 auto;min-width:88px;background:#1a2030;border:1px solid var(--border);border-radius:8px;padding:6px 8px;text-align:center;cursor:pointer;color:var(--text);font-size:11px;line-height:1.25}
+.tower-btn.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.tower-btn .name{font-weight:700;display:block}.tower-btn .cost{color:var(--gold)}.tower-btn.titan{border-color:#5b3a12;background:#1c160e}
+#actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+#sel-info{font-size:12px;color:var(--muted);flex:1;min-width:140px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+<div class="title">SKIBIDI-TD</div>
+<div class="stats">
+<div class="stat"><span>Ouro</span><b id="gold" class="gold">0</b></div>
+<div class="stat"><span>Vidas</span><b id="lives" class="lives">20</b></div>
+<div class="stat"><span>Onda</span><b id="wave">0</b></div>
+<div class="stat"><span>Modo</span><b id="mode">—</b></div>
+<div class="stat hidden" id="timer-wrap"><span>Timer</span><b id="timer">3:00</b></div>
+</div>
+</header>
+<div id="stage-wrap">
+<canvas id="game" width="960" height="540"></canvas>
+<div id="hud"><div id="banner" class="banner" style="display:none"></div></div>
+<div id="menu">
+<h1>Skibidi-TD</h1>
+<p>Defenda a base com <b>Camera-Guy</b>, <b>Speaker-Guy</b>, <b>TV-Guy</b>, <b>Clock-Guy</b> e <b>Drill-Guy</b>. Titans são torres caras e fortes. Inimigos: <b>Toilet Heads</b>. No Hardcore, enfrente a <b>Astro Mothership</b>.</p>
+<div class="btn-row">
+<button id="btn-campaign">Campanha</button>
+<button id="btn-hardcore" class="danger">Hardcore (3 min / 50M)</button>
+</div>
+<p style="margin-top:8px;font-size:12px">Clique no mapa para colocar torre. Selecione torre para upgrade / vender / purgar parasita.</p>
+</div>
+<div id="end" style="display:none">
+<h1 id="end-title">Fim</h1>
+<p id="end-msg"></p>
+<div class="btn-row"><button id="btn-again">Menu</button></div>
+</div>
+</div>
+<footer>
+<div id="shop"></div>
+<div id="actions">
+<div id="sel-info">Selecione uma torre na loja e clique no mapa.</div>
+<button id="btn-wave" class="secondary" disabled>Próxima onda</button>
+<button id="btn-upgrade" class="secondary" disabled>Upgrade</button>
+<button id="btn-purge" class="secondary" disabled>Purgar</button>
+<button id="btn-sell" class="danger" disabled>Vender</button>
+</div>
+</footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
